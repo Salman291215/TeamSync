@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Task | TeamSync</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f4fb;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #5b45d6;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #4935b5;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            background: #3d2b9d;
+        }
+
+        /* FORM CONTAINER */
+        .form-container {
+            max-width: 600px;
+            width: 90%;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #5b45d6;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* FORM FIELDS */
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 22px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #5b45d6;
+            box-shadow: 0 0 0 3px rgba(91,69,214,0.1);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* ASSIGNMENT HINT */
+        .hint {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: -12px;
+            margin-bottom: 23px;
+        }
+
+        /* ERROR MESSAGE */
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        /* SUBMIT BUTTON */
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #5b45d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #4935b5;
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .form-container {
+                margin: 28px auto;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <h2>TeamSync</h2>
+
+        <a th:href="@{/teams/{id}/tasks(id=${teamId})}">
+            ← Back to Tasks
+        </a>
+
+    </nav>
+
+    <!-- CREATE TASK FORM -->
+    <div class="form-container">
+
+        <h1>Create a Task</h1>
+
+        <p class="subtitle">
+            Add a task and optionally assign it to a team member.
+        </p>
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+
+            Please check the task details.
+
+        </div>
+
+        <!-- TASK FORM -->
+        <form th:action="@{/teams/{id}/tasks/create(id=${teamId})}"
+              method="post">
+
+            <label for="title">
+                Task Title
+            </label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Enter task title"
+                maxlength="255"
+                required>
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe what needs to be done"
+                maxlength="1000"></textarea>
+
+            <label for="dueDate">
+                Due Date
+            </label>
+
+            <input
+                type="date"
+                id="dueDate"
+                name="dueDate">
+
+            <label for="assignedToEmail">
+                Assign To (Email)
+            </label>
+
+            <input
+                type="email"
+                id="assignedToEmail"
+                name="assignedToEmail"
+                placeholder="Enter a registered team member's email">
+
+            <p class="hint">
+                Leave this blank if you don't want to assign the task yet.
+                If you assign it, use the email of a registered team member
+                or the team owner.
+            </p>
+
+            <button type="submit">
+                Create Task
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Team | TeamSync</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f5f4fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #5b45d6;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #4935b5;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        .form-container {
+            max-width: 550px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .form-container h1 {
+            color: #5b45d6;
+            text-align: center;
+        }
+
+        .form-container p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 22px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #5b45d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4834b5;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>TeamSync</h2>
+    <a th:href="@{/teams}">My Teams</a>
+</nav>
+
+<div class="form-container">
+
+    <h1>Create Your Team</h1>
+
+    <p>Bring your people together and start collaborating.</p>
+
+    <form th:action="@{/teams/create}" method="post">
+
+        <label>Team Name</label>
+
+        <input type="text"
+               name="name"
+               placeholder="Enter your team name"
+               maxlength="255"
+               required>
+
+        <label>Team Description</label>
+
+        <textarea name="description"
+                  placeholder="What is this team about?"
+                  maxlength="500"></textarea>
+
+        <button type="submit">Create Team</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

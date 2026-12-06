@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Teams - TeamSync</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f4fb;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        header {
+            background: #5b45d6;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        /* PAGE HEADING */
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            margin: 0;
+            font-size: 28px;
+            color: #4b2995;
+        }
+
+        .page-subtitle {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        /* BUTTONS */
+        .create-button {
+            display: inline-block;
+            background: #5b45d6;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .create-button:hover {
+            background: #4934bd;
+            transform: translateY(-2px);
+        }
+
+        /* TEAM GRID */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        /* TEAM CARD */
+        .team-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border: 1px solid #eee9ff;
+            transition: 0.2s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(91, 69, 214, 0.12);
+        }
+
+        .team-card h3 {
+            margin: 0 0 12px;
+            font-size: 21px;
+            color: #4b2995;
+            overflow-wrap: anywhere;
+        }
+
+        .team-description {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        /* TEAM ACTIONS */
+        .team-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .team-actions a {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .members-link {
+            background: #eeeaff;
+            color: #5b45d6;
+        }
+
+        .tasks-link {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .team-actions a:hover {
+            opacity: 0.8;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            background: white;
+            padding: 45px 25px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-state h3 {
+            color: #4b2995;
+            font-size: 22px;
+        }
+
+        .empty-state p {
+            color: #777;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            main {
+                margin-top: 28px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+
+            .create-button {
+                text-align: center;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-card {
+                padding: 21px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+
+        <h1>TeamSync</h1>
+
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/teams}">My Teams</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE HEADING -->
+        <div class="page-heading">
+
+            <div>
+                <h2>My Teams</h2>
+                <p class="page-subtitle">
+                    Manage your teams, members and tasks in one place.
+                </p>
+            </div>
+
+            <a class="create-button" th:href="@{/teams/create}">
+                + Create Team
+            </a>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(teams)}">
+
+            <h3>No teams yet</h3>
+
+            <p>
+                Create your first team to start organizing
+                tasks and collaborating with members.
+            </p>
+
+            <a class="create-button" th:href="@{/teams/create}">
+                Create Your First Team
+            </a>
+
+        </div>
+
+        <!-- TEAM CARDS -->
+        <div class="team-grid"
+             th:unless="${#lists.isEmpty(teams)}">
+
+            <div class="team-card" th:each="team : ${teams}">
+
+                <h3 th:text="${team.name}">
+                    Team Name
+                </h3>
+
+                <p class="team-description"
+                   th:if="${team.description != null and !team.description.isEmpty()}"
+                   th:text="${team.description}">
+                    Team description
+                </p>
+
+                <p class="team-description"
+                   th:if="${team.description == null or team.description.isEmpty()}">
+                    No description provided.
+                </p>
+
+                <div class="team-actions">
+
+                    <a class="members-link"
+                       th:href="@{/teams/{teamId}/members(teamId=${team.id})}">
+                        Manage Members
+                    </a>
+
+                    <a class="tasks-link"
+                       th:href="@{/teams/{teamId}/tasks(teamId=${team.id})}">
+                        View Tasks
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

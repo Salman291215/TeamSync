@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamSync | Work Better Together</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Team<span>Sync.</span></a>
+
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="/login" class="login-btn">Log In</a>
+        <a href="/register" class="signup-btn">Get Started</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">✦ TEAMWORK, REIMAGINED</span>
+
+            <h1>Great teams<br>
+                build <span>great things.</span>
+            </h1>
+
+            <p>
+                Bring your team, tasks and ideas together.
+                Plan smarter, collaborate better and get
+                meaningful work done — all in one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register" class="primary-btn">Get Started Free →</a>
+                <a href="#features" class="secondary-btn">Explore Features</a>
+            </div>
+
+            <div class="hero-note">
+                <span>✓</span> Simple to use
+                <span>✓</span> Built for teams
+                <span>✓</span> Stay organized
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="dashboard-card">
+                <div class="dashboard-top">
+                    <div>
+                        <small>WORKSPACE OVERVIEW</small>
+                        <h3>Good morning, Team! 👋</h3>
+                    </div>
+                    <span class="avatar">TS</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <small>Total Tasks</small>
+                        <h2>24</h2>
+                        <span>Across your workspace</span>
+                    </div>
+                    <div class="stat-box">
+                        <small>Completed</small>
+                        <h2>16</h2>
+                        <span>Tasks finished</span>
+                    </div>
+                </div>
+
+                <div class="task-heading">
+                    <h4>Recent Tasks</h4>
+                    <span>View all</span>
+                </div>
+
+                <div class="task">
+                    <span class="task-icon purple">✦</span>
+                    <div>
+                        <strong>Design Homepage</strong>
+                        <small>Website Development</small>
+                    </div>
+                    <span class="status done">Done</span>
+                </div>
+
+                <div class="task">
+                    <span class="task-icon blue">⌘</span>
+                    <div>
+                        <strong>Database Setup</strong>
+                        <small>Backend Development</small>
+                    </div>
+                    <span class="status progress">In Progress</span>
+                </div>
+
+                <div class="task">
+                    <span class="task-icon orange">◷</span>
+                    <div>
+                        <strong>Project Documentation</strong>
+                        <small>Team Management</small>
+                    </div>
+                    <span class="status pending">Pending</span>
+                </div>
+
+                <div class="progress-section">
+                    <div>
+                        <strong>Overall Progress</strong>
+                        <span>67%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-note">✦ Stay in sync. Stay productive.</div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span class="tag">WHAT WE OFFER</span>
+            <h2>Everything your team needs<br>to work better.</h2>
+            <p>One workspace. Better collaboration. More progress.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon purple">👥</div>
+                <h3>Team Management</h3>
+                <p>Create teams, organize members and bring everyone together in one workspace.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon blue">✓</div>
+                <h3>Task Management</h3>
+                <p>Create tasks, assign responsibilities and track progress with ease.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon orange">◷</div>
+                <h3>Deadline Tracking</h3>
+                <p>Keep track of deadlines and stay on top of your team's priorities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <span class="tag">ABOUT TEAMSYNC</span>
+        <h2>Work together.<br><span>Achieve more.</span></h2>
+        <p>TeamSync makes teamwork simpler by bringing people, projects and productivity together.</p>
+    </section>
+</main>
+
+<footer id="contact">
+    <a href="/" class="logo">Team<span>Sync.</span></a>
+    <p>Making teamwork work better.</p>
+    <small>© 2026 TeamSync. All rights reserved.</small>
+</footer>
+
+</body>
+</html>

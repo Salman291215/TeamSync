@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Team Members | TeamSync</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f4fb;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #5b45d6;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .navbar a {
+            background: #4935b5;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            background: #3d2b9d;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            color: #5b45d6;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            padding: 23px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .member-name {
+            font-size: 17px;
+            font-weight: bold;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        .member-email {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* ROLE LABELS */
+        .owner-label,
+        .member-label {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .owner-label {
+            background: #e8ddff;
+            color: #5b36a5;
+        }
+
+        .member-label {
+            background: #e1f5e9;
+            color: #198754;
+        }
+
+        /* ADD MEMBER */
+        .add-form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .add-form h3 {
+            color: #5b45d6;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #5b45d6;
+            box-shadow: 0 0 0 3px rgba(91,69,214,0.1);
+        }
+
+        .add-btn {
+            background: #5b45d6;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: #4834b5;
+        }
+
+        /* REMOVE MEMBER */
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background: #b02a37;
+        }
+
+        /* EMPTY MESSAGE */
+        .empty-message {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            color: #777;
+            margin-bottom: 18px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            display: inline-block;
+            background: #5b45d6;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #4834b5;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 92%;
+                margin: 28px auto;
+            }
+
+            .card,
+            .add-form {
+                padding: 19px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .add-btn,
+            .remove-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <h2>TeamSync</h2>
+
+        <a th:href="@{/teams}">
+            My Teams
+        </a>
+
+    </nav>
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+        <div class="page-heading">
+
+            <h1>Team Members</h1>
+
+            <p>
+                Manage your team and collaborate with your members.
+            </p>
+
+        </div>
+
+        <!-- ADD MEMBER FORM -->
+        <div class="add-form">
+
+            <h3>Add New Member</h3>
+
+            <form method="post"
+                  th:action="@{/teams/{teamId}/members(teamId=${teamId})}">
+
+                <label for="email">
+                    Member Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter registered member email"
+                    required>
+
+                <button type="submit" class="add-btn">
+                    + Add Member
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- TEAM OWNER -->
+        <div class="card">
+
+            <div class="member-name"
+                 th:text="${owner.email}">
+                Owner Email
+            </div>
+
+            <span class="owner-label">
+                Team Owner
+            </span>
+
+        </div>
+
+        <!-- EMPTY MEMBERS MESSAGE -->
+        <div th:if="${#lists.isEmpty(members)}"
+             class="empty-message">
+
+            <h3>No Members Yet</h3>
+
+            <p>
+                No additional members have been added to this team.
+                Add members using the form above.
+            </p>
+
+        </div>
+
+        <!-- DISPLAY TEAM MEMBERS -->
+        <div th:each="member : ${members}"
+             class="card">
+
+            <div class="member-name"
+                 th:text="${member.user.email}">
+                Member Email
+            </div>
+
+            <span class="member-label">
+                Team Member
+            </span>
+
+            <!-- REMOVE MEMBER -->
+            <form method="post"
+                  th:action="@{/teams/{teamId}/members/{memberId}/remove(teamId=${teamId}, memberId=${member.id})}"
+                  onsubmit="return confirm('Are you sure you want to remove this member?');">
+
+                <button type="submit" class="remove-btn">
+                    Remove Member
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- BACK BUTTON -->
+        <a th:href="@{/teams}" class="back-btn">
+            ← Back to My Teams
+        </a>
+
+    </div>
+
+</body>
+</html>

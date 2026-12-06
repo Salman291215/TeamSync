@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TeamSync</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f4f1fb, #e9e1fa);
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(65, 40, 120, 0.13);
+        }
+
+        .brand {
+            text-align: center;
+            color: #7652bd;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .login-container h1 {
+            text-align: center;
+            color: #4b2995;
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            color: #40345d;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #ded6ed;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fcfbff;
+            transition: 0.2s;
+        }
+
+        .login-container input:focus {
+            outline: none;
+            border-color: #7652bd;
+            box-shadow: 0 0 0 3px rgba(118, 82, 189, 0.12);
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #6841ad, #4b2995);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-container button:hover {
+            background: #3d207e;
+            transform: translateY(-1px);
+        }
+
+        .message {
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #b00020;
+            background: #fff0f0;
+        }
+
+        .success {
+            color: #24733b;
+            background: #edfff1;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #6841ad;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                padding: 30px 22px;
+            }
+
+            .login-container h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="brand">TeamSync</div>
+
+    <h1>Welcome Back!</h1>
+
+    <p class="subtitle">
+        Login to your TeamSync account
+    </p>
+
+    <p class="message error" th:if="${param.error}">
+        Invalid email or password!
+    </p>
+
+    <p class="message success" th:if="${param.logout}">
+        You have successfully logged out.
+    </p>
+
+    <p class="message success" th:if="${param.success}">
+        Registration successful! Please login.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a th:href="@{/register}">Register here</a>
+    </div>
+
+</div>
+
+</body>
+</html>

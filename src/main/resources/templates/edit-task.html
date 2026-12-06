@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task | TeamSync</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f4f1fb, #ebe4fa);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 620px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(65, 40, 120, 0.12);
+        }
+
+        .top-label {
+            text-align: center;
+            color: #8064bd;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4b2995;
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-top: 19px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #40345d;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded6ed;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background-color: #fcfbff;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7652bd;
+            box-shadow: 0 0 0 3px rgba(118, 82, 189, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .error {
+            background-color: #fff0f0;
+            color: #b00020;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            border: 1px solid #ffd0d0;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 28px;
+            background: linear-gradient(135deg, #6841ad, #4b2995);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #3d207e;
+            transform: translateY(-1px);
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #6841ad;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #3d207e;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 14px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-label">TeamSync</div>
+
+    <h1>Edit Task</h1>
+
+    <p class="subtitle">
+        Update task details and assignment information.
+    </p>
+
+    <div th:if="${error}" class="error"
+         th:text="${error}">
+    </div>
+
+    <form method="post"
+          th:action="@{/teams/{teamId}/tasks/{taskId}/edit(teamId=${teamId}, taskId=${task.id})}">
+
+        <label>Task Title</label>
+
+        <input type="text"
+               name="title"
+               th:value="${task.title}"
+               placeholder="Enter task title"
+               required>
+
+        <label>Description</label>
+
+        <textarea name="description"
+                  th:text="${task.description}"
+                  placeholder="Describe the task..."
+                  required></textarea>
+
+        <label>Due Date</label>
+
+        <input type="date"
+               name="dueDate"
+               th:value="${task.dueDate}">
+
+        <label>Assign To (Email)</label>
+
+        <input type="email"
+               name="assignedToEmail"
+               th:value="${task.assignedTo != null ? task.assignedTo.email : ''}"
+               placeholder="Enter team member email">
+
+        <p class="hint">
+            Enter a registered team member's email address.
+        </p>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+    <a th:href="@{/teams/{teamId}/tasks(teamId=${teamId})}"
+       class="back-btn">
+        ← Cancel and Go Back
+    </a>
+
+</div>
+
+</body>
+</html>
